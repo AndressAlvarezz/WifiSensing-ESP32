@@ -121,3 +121,7 @@ ENGINEERING_LOG.md         project diary: decisions, problems and results (Spani
 - **Evaluation:** train and test are always split **by session**, never mixing windows of the same session. Overlapping windows from one session would leak information and inflate accuracy.
 - **Synthetic data:** `python/make_synthetic.py` generates **synthetic** data only to check that the code runs. Everything derived from it carries `sintetico` in its name and is not a real result.
 - **Hardware:** tested with an ESP32 (transmitter) and an ESP32-D0WD-V3 (receiver). The firmware also builds for the ESP32-S3.
+
+## License
+
+[MIT](LICENSE): free to use, modify and share, keeping the copyright notice.

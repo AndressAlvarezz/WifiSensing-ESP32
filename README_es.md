@@ -92,3 +92,7 @@ procedimiento.md           diario del proyecto: decisiones, problemas y resultad
 - El entrenamiento y el test se separan **por sesión**, nunca mezclando ventanas de una misma sesión. Si se mezclaran, el acierto saldría inflado.
 - El RF y la CNN solo ven **cambios dentro de la ventana**, no el nivel absoluto de la señal, que varía entre sesiones. Ver "huella de sesión" en `procedimiento.md`.
 - `python/make_synthetic.py` genera datos **sintéticos** solo para comprobar que el código funciona. Todo lo que sale de ellos lleva `sintetico` en el nombre y no son resultados reales.
+
+## Licencia
+
+[MIT](LICENSE): libre para usar, modificar y compartir, manteniendo el aviso de copyright.
