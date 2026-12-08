@@ -1,12 +1,14 @@
+> Versión en español: [README_es.md](README_es.md)
+
 # Firmware (ESP-IDF v5.x)
 
-- `tx/`: emisor. ESP-NOW broadcast a ~100 paquetes/s, canal 11, MAC fija `1a:00:00:00:00:01`.
-- `rx/`: receptor. Saca la CSI (LLTF, 64 subportadoras) por UART0 a 921600 baud.
+- `tx/`: transmitter. ESP-NOW broadcast at ~100 packets/s, channel 11, fixed MAC `1a:00:00:00:00:01`.
+- `rx/`: receiver. Outputs the CSI (LLTF, 64 subcarriers) over UART0 at 921600 baud.
 
-## Requisitos
-ESP-IDF v5.3 a v5.5 instalado y terminal de ESP-IDF abierta (`idf.py` disponible).
+## Requirements
+ESP-IDF v5.3 to v5.5 installed and an ESP-IDF terminal open (`idf.py` available).
 
-## Comandos
+## Commands
 ```
 cd firmware/tx
 idf.py set-target esp32s3
@@ -16,24 +18,24 @@ cd ../rx
 idf.py set-target esp32s3
 idf.py build flash -p COMx
 ```
-Para ver el rx en el monitor: `idf.py monitor -p COMx -b 921600`.
-Salir del monitor: `Ctrl+]`. Cierra el monitor antes de lanzar `capture.py` (el puerto no se comparte).
+To watch the rx in the monitor: `idf.py monitor -p COMx -b 921600`.
+Exit the monitor: `Ctrl+]`. Close the monitor before running `capture.py` (the port cannot be shared).
 
-## Que debe verse
-- **tx:** `tx listo: canal 11, ...` y cada segundo `paquetes enviados en el ultimo segundo: ~100`.
-- **rx:** tras los logs de arranque, lineas CSV `timestamp_us,rssi,a0,...,a63` (66 campos), ~100 por segundo. Si aparece `paquetes descartados`, hay saturacion.
+## What you should see
+- **tx:** `tx listo: canal 11, ...` (tx ready: channel 11) and every second `paquetes enviados en el ultimo segundo: ~100` (packets sent in the last second).
+- **rx:** after the boot logs, CSV lines `timestamp_us,rssi,a0,...,a63` (66 fields), ~100 per second. If `paquetes descartados` (dropped packets) appears, the serial output is saturated.
 
-## Cambiar canal o MAC
-Estan en `#define` / `TX_MAC` al principio de `tx/main/tx_main.c` y `rx/main/rx_main.c`.
-Deben ser **iguales en tx y rx** y coincidir con `config.yaml`. Recompila y flashea las dos placas.
+## Changing the channel or MAC
+They are defined in `#define` / `TX_MAC` at the top of `tx/main/tx_main.c` and `rx/main/rx_main.c`.
+They must be **identical in tx and rx** and match `config.yaml`. Rebuild and flash both boards.
 
-## Placas de repuesto (ESP32 normal)
-Mismo codigo: `idf.py set-target esp32` (en una carpeta ya compilada: `idf.py fullclean` primero). Cualquier placa vale de tx, porque la MAC se fija por software.
+## Spare boards (classic ESP32)
+Same code: `idf.py set-target esp32` (in a folder that was already built: run `idf.py fullclean` first). Any board works as tx, because the MAC is set in software.
 
-## Errores tipicos
-- **Canal:** tx y rx deben estar en el mismo canal (11).
-- **MAC:** el rx descarta todo lo que no venga de `1a:00:00:00:00:01`.
-- **Baud:** el rx va a 921600; con otro baud sale basura.
-- **Saturacion:** si hay descartes o la tasa cae, baja la tasa del tx (`PERIODO_MS`).
-- **ESP32-S3:** usa el USB marcado UART/COM (no el marcado USB), porque la consola esta en UART0.
-- Sin lineas en el rx: comprueba que el tx esta encendido y cerca.
+## Common errors
+- **Channel:** tx and rx must be on the same channel (11).
+- **MAC:** the rx discards everything that does not come from `1a:00:00:00:00:01`.
+- **Baud rate:** the rx runs at 921600; any other baud rate produces garbage.
+- **Saturation:** if there are drops or the rate falls, lower the tx rate (`PERIODO_MS`, the period in ms).
+- **ESP32-S3:** use the USB port marked UART/COM (not the one marked USB), because the console is on UART0.
+- No lines on the rx: check that the tx is powered on and nearby.

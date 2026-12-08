@@ -250,7 +250,6 @@ config.yaml                el canal, los baudios, las clases y la ventana
   - **Suavizado nuevo** (`--suavizado 3`): un voto entre las 3 últimas predicciones (~0,75 s) para que no parpadee en directo.
   - Probado reproduciendo una sesión real de movimiento: predice MOVIMIENTO, el respaldo coincide y llegan unos 100 paquetes/s. (La interfaz se rediseñó después; ver la sección siguiente.)
 
-
 ### Interfaz de la demo, rediseñada
 - **Cabecera:** "WiFi Sensing · Detección de movimiento sin cámara".
 - **Tarjeta grande de color** con el resultado en blanco: **SIN MOVIMIENTO** (azul) o **MOVIMIENTO** (verde agua). Debajo, una **barra de confianza** del mismo color.
@@ -262,3 +261,39 @@ config.yaml                el canal, los baudios, las clases y la ventana
   - las subportadoras sin señal en blanco;
   - **escala de color con un mínimo fijo (8)**, para que la sala vacía se vea tranquila y el movimiento destaque. Antes, la escala se ajustaba sola y el ruido de la sala vacía parecía movimiento.
 - **Capturas reales** (reproduciendo sesiones): `results/presentacion/14a_demo_sin_movimiento.png` (SIN MOVIMIENTO, confianza 90 %) y `14b_demo_movimiento.png` (MOVIMIENTO, confianza 100 %).
+
+### Repositorio público
+- https://github.com/AndressAlvarezz/WifiSensing, con el código, los datos reales, los modelos entrenados y las figuras.
+
+### Experimento: tamaño de ventana (0,5 / 1 / 2 / 3 s)
+- **Cómo se hizo:**
+  - Pipeline completo (preprocesado, 3 modelos y evaluación) con cada ventana, usando configs temporales. Los resultados están en `results/experimento_ventanas/v05…v30`.
+  - Además, `python/experimento_ventanas.py` mide el acierto dejando una sesión fuera y el tiempo de inferencia de una ventana.
+- **Partición fija por sesión:**
+
+| Ventana | Nº ventanas | Baseline | Random Forest | CNN |
+|---|---|---|---|---|
+| 0,5 s | 2142 | 84,4 % | 86,1 % | 85,9 % |
+| 1 s | 1062 | 87,5 % | 87,5 % | 88,5 % |
+| 2 s | 522 | 91,7 % | 90,3 % | 92,4 % |
+| 3 s | 342 | 92,6 % | 93,7 % | 90,5 % |
+
+- **Dejando una sesión fuera** (más fiable):
+
+| Ventana | Baseline | Random Forest | RF, tiempo por ventana | Reacción de la demo |
+|---|---|---|---|---|
+| 0,5 s | 78,6 % | 86,9 % | ~21 ms | ~1,25 s |
+| 1 s | 80,5 % | 86,8 % | ~19 ms | ~1,75 s |
+| 2 s | 81,4 % | 87,7 % | ~22 ms | ~2,75 s |
+| 3 s | 81,9 % | 88,3 % | ~21 ms | ~3,75 s |
+
+  La reacción se calcula como la ventana más el suavizado del visor (0,75 s).
+- **Conclusiones:**
+  1. Con la evaluación fiable, el acierto **apenas cambia** con la ventana: el RF va del 86,8 % al 88,3 %. La partición fija exagera las diferencias, porque con ventanas largas hay pocas ventanas de test.
+  2. El **RF supera al umbral en 6–8 puntos con cualquier ventana**, y la diferencia es mayor con ventanas cortas. Con poca información por ventana, la IA aprovecha mejor los datos.
+  3. **Tiempos:**
+     - El RF tarda unos 20 ms por ventana, sin importar su tamaño: domina el coste fijo de los 200 árboles.
+     - La CNN tarda entre 4 y 14 ms, y el umbral menos de 0,1 ms.
+     - Todos van sobrados para predecir cada 0,25 s.
+  4. **La ventana de 1 s es un buen compromiso para la demo:** casi el mismo acierto que la de 3 s y reacciona el doble de rápido. La de 0,5 s sería aún más rápida, pero el umbral de respaldo baja al 78,6 %.
+- **Figura:** `results/presentacion/15_experimento_ventanas.png`.
