@@ -1,0 +1,15 @@
+# Entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+# ESP-IDF
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+# Datos generados localmente (se regeneran con preprocess.py); sí se suben los params del visor
+data/processed/*
+!data/processed/preproc_params.npz
+# Datos sintéticos de prueba
+data/raw/sintetico_*
+results/*sintetico*

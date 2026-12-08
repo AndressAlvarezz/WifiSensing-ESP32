@@ -1,0 +1,35 @@
+# Configuración común del proyecto. Cambia aquí, no en el código.
+serie:
+  puerto: COM3        # cámbialo al tuyo (Administrador de dispositivos) o usa --port
+  baud: 921600
+
+wifi:                 # debe coincidir con los #define del firmware (firmware/*/main/*.c)
+  canal: 11
+  mac_tx: "1a:00:00:00:00:01"
+  paquetes_por_segundo: 100
+
+csi:
+  num_subportadoras: 64   # LLTF: 64 subportadoras por paquete
+
+# Clases con las que se entrena y predice (lo que se ve en la demo)
+clases: [sin_movimiento, movimiento]
+
+# Agrupar clases: las sesiones se siguen capturando y guardando con su nombre
+# original (vacio_..., quieto_..., movimiento_...) y al entrenar se agrupan.
+# Historial: 4 clases -> 3 clases (vacio/quieto/movimiento) -> 2 clases (ver procedimiento.md).
+# Para volver a 3 clases: clases [vacio, quieto, movimiento] y deja solo caminando/saludando.
+agrupar_clases:
+  vacio: sin_movimiento
+  quieto: sin_movimiento
+  caminando: movimiento
+  saludando: movimiento
+lugares: [casa, aula]
+
+ventana:
+  segundos: 1.0       # antes 2.0; 1 s = la demo reacciona mas rapido (ver procedimiento.md)
+  solape: 0.5         # 50 %
+
+rutas:
+  raw: data/raw
+  processed: data/processed
+  results: results

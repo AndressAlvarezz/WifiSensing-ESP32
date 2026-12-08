@@ -1,0 +1,10 @@
+# Tick de FreeRTOS a 1000 Hz
+CONFIG_FREERTOS_HZ=1000
+# Habilita la CSI en el driver WiFi
+CONFIG_ESP_WIFI_CSI_ENABLED=y
+# Consola por UART0 a 921600 baud (el CSV sale por aqui)
+# Ojo: con UART_DEFAULT el baud queda fijo en 115200 e ignora el valor de abajo.
+# Hay que elegir UART_CUSTOM (sigue siendo UART0, mismos pines) para poder cambiarlo.
+CONFIG_ESP_CONSOLE_UART_CUSTOM=y
+CONFIG_ESP_CONSOLE_UART_CUSTOM_NUM_0=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600

@@ -1,0 +1,7 @@
+numpy==2.5.5
+pandas==3.1.2
+pyserial==3.5
+matplotlib==3.11.2
+scikit-learn==1.9.1
+tensorflow==2.22.0
+pyyaml==6.0.4
